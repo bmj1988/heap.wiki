@@ -83,7 +83,7 @@ Provides a simple list of all the users shops with no associations, for dropdown
  }
  ```
 
- ####<ins>Get Shop Hub</ins>
+ ###<ins>Get Shop Hub</ins>
 
 Provides all the details necessary to populate the shop hub, including current listings and a review aggregate for the shops.
 
