@@ -1,1 +1,1 @@
-![db-schema](https://dbdiagram.io/e/65dfceefcd45b569fb286eeb/6629c7a903593b6b61e87b4b)
+![db-schema](https://gyazo.com/d4273406a744c18bd314bc53fb1b3bba)
