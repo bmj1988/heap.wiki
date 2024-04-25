@@ -848,3 +848,222 @@ Delete a message as long as the user trying to delete it is the recipient.
   ```json
   {"message": "Successfully deleted"}
   ```
+
+### AGENT
+
+#### <ins>Agent Home</ins>
+
+Delivers the information for the agent splash page in one endpoint.
+
+* METHOD: GET
+* URL : /api/agent/home
+* Authentication required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+    "id": 2,
+    "firstName": "Keenan",
+    "lastName": "Allen",
+    "email": "user1@user.io",
+    "profileImg": "",
+    "agent": true,
+    "owner": null,
+    "phone": null,
+    "Recipient": [],
+    "Agent": {
+        "id": 1,
+        "userId": 2,
+        "license": "1",
+        "city": "LA",
+        "state": "CA",
+        "name": "Keenan's Cores",
+        "createdAt": "2024-03-27T23:06:30.061Z",
+        "updatedAt": "2024-03-27T23:06:30.061Z",
+        "Bids": [
+            {
+                "id": 5,
+                "offer": 40,
+                "agentId": 1,
+                "listingId": 14,
+                "accepted": true,
+                "acceptedOn": "2024-03-30T23:32:38.499Z",
+                "message": null,
+                "seen": false,
+                "createdAt": "2024-03-30T20:08:04.970Z",
+                "updatedAt": "2024-03-30T23:32:38.499Z",
+                "Listing": {
+                    "id": 14,
+                    "shopId": 1,
+                    "ownerId": 1,
+                    "description": "more stuff",
+                    "price": "60",
+                    "open": false,
+                    "seen": false,
+                    "highest": 40,
+                    "createdAt": "2024-03-30T19:59:11.373Z",
+                    "updatedAt": "2024-03-30T23:32:38.502Z",
+                    "Shop": {
+                        "id": 1,
+                        "ownerId": 1,
+                        "name": "Mike's Mufflers",
+                        "address": "123 Fake St",
+                        "city": "Los Angeles",
+                        "state": "CA",
+                        "phone": "1-111-111-1111"
+                    }
+                }
+            }
+        ]
+    }
+  }
+  ```
+#### <ins>Agent Current Bids</ins>
+
+Shows all an agent's current bids.
+
+* METHOD: GET
+* URL : /api/agent/currentBids
+* Authentication required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  [
+    {
+        "id": 8,
+        "offer": 20,
+        "agentId": 1,
+        "listingId": 15,
+        "accepted": false,
+        "acceptedOn": null,
+        "message": null,
+        "seen": false,
+        "createdAt": "2024-03-30T23:32:18.426Z",
+        "updatedAt": "2024-03-30T23:32:18.426Z"
+    },
+    {
+        "id": 5,
+        "offer": 40,
+        "agentId": 1,
+        "listingId": 14,
+        "accepted": true,
+        "acceptedOn": "2024-03-30T23:32:38.499Z",
+        "message": null,
+        "seen": false,
+        "createdAt": "2024-03-30T20:08:04.970Z",
+        "updatedAt": "2024-03-30T23:32:38.499Z"
+    }
+    ]
+  ```
+
+#### <ins>Agent History</ins>
+
+Shows all an agent's winning bids.
+
+* METHOD: GET
+* URL : /api/agent/history
+* Authentication required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+   ```json
+    [
+      {
+        "offer": 20,
+        "agentId": 1,
+        "listingId": 1,
+        "createdAt": "2024-03-30T19:13:27.676Z",
+        "updatedAt": "2024-03-30T19:13:27.676Z"
+      },
+      {
+        "offer": 145,
+        "agentId": 1,
+        "listingId": 3,
+        "createdAt": "2024-03-30T19:13:27.676Z",
+        "updatedAt": "2024-03-30T19:13:27.676Z"
+      },
+    ]
+  ```
+
+### VENDOR
+
+#### <ins>Vendor Home</ins>
+
+Delivers the information for the vendor splash page in one endpoint.
+
+* METHOD: GET
+* URL : /api/vendor/home
+* Authentication required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+    "shops": [
+        {
+            "id": 6,
+            "ownerId": 1,
+            "name": "different place",
+            "address": "testing ave",
+            "city": "testville",
+            "state": "testas",
+            "phone": "",
+            "avgRating": null
+        },
+        {
+            "id": 1,
+            "ownerId": 1,
+            "name": "Mike's Mufflers",
+            "address": "123 Fake St",
+            "city": "Los Angeles",
+            "state": "CA",
+            "phone": "1-111-111-1111",
+            "avgRating": "3.50"
+        }],
+         "listings": [
+        {
+            "id": 10,
+            "shopId": 1,
+            "ownerId": 1,
+            "description": "more stuff",
+            "price": "80",
+            "open": true,
+            "seen": true,
+            "highest": null,
+            "createdAt": "2024-03-30T19:12:19.130Z",
+            "updatedAt": "2024-03-30T19:12:19.130Z"
+        },
+        {
+            "id": 11,
+            "shopId": 1,
+            "ownerId": 1,
+            "description": "more stuff again",
+            "price": "40",
+            "open": true,
+            "seen": true,
+            "highest": null,
+            "createdAt": "2024-03-30T19:13:08.764Z",
+            "updatedAt": "2024-03-30T19:13:08.764Z"
+        }],
+        "messages": [
+          {
+            "id": 11,
+            "toId": 1,
+            "fromId": 2,
+            "bidId": 5,
+            "seen": true,
+            "content": "hey",
+            "createdAt": "2024-03-31T04:09:26.386Z",
+            "updatedAt": "2024-04-19T00:09:11.612Z"
+        }
+        ]
+  }
+
+
+  ```
