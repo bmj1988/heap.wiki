@@ -1067,3 +1067,39 @@ Delivers the information for the vendor splash page in one endpoint.
 
 
   ```
+#### <ins>Vendor History</ins>
+
+Delivers the information for the vendor Listing history.
+
+* METHOD: GET
+* URL : /api/vendor/history
+* Authentication required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+    {
+    "History": [
+        {
+            "id": 1,
+            "shopId": 1,
+            "ownerId": 1,
+            "winningBid": 5,
+            "agentId": 1,
+            "listedOn": "2024-03-27T23:06:30.137Z",
+            "createdAt": "2024-03-30T23:14:03.020Z",
+            "updatedAt": "2024-03-30T23:14:03.020Z"
+        },
+        {
+            "id": 2,
+            "shopId": 2,
+            "ownerId": 1,
+            "winningBid": 20,
+            "agentId": 1,
+            "listedOn": "2024-03-27T23:06:30.137Z",
+            "createdAt": "2024-03-30T23:15:38.574Z",
+            "updatedAt": "2024-03-30T23:15:38.574Z"
+        }]
+    }
+  ```
