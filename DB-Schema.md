@@ -1,1 +1,1 @@
-![db-schema](/backend//static/heap-db-diagram.png)
+![db-schema](https://dbdiagram.io/d/65dfceefcd45b569fb286eeb)
