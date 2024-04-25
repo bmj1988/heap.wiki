@@ -83,7 +83,7 @@ Provides a simple list of all the users shops with no associations, for dropdown
  }
  ```
 
- ###<ins>Get Shop Hub</ins>
+ ###$ <ins>Get Shop Hub</ins>
 
 Provides all the details necessary to populate the shop hub, including current listings and a review aggregate for the shops.
 
@@ -240,6 +240,333 @@ Deletes a shop (or location) from the database.
  ```
 
 ### Listings
+
+#### <ins>Get all open Listings for current Vendor</ins>
+
+* METHOD: GET
+* URL : /api/listings/open
+* Authentication Required, Vendor Role Required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  [
+    {
+        "id": 15,
+        "shopId": 1,
+        "ownerId": 1,
+        "description": "stff",
+        "price": "Best offer",
+        "open": true,
+        "seen": false,
+        "highest": 20,
+        "createdAt": "2024-03-30T23:07:51.040Z",
+        "updatedAt": "2024-03-30T23:32:18.429Z",
+        "Shop": {
+            "name": "Mike's Mufflers",
+            "address": "123 Fake St",
+            "city": "Los Angeles",
+            "state": "CA",
+            "phone": "1-111-111-1111"
+        },
+        "Bids": [
+            {
+                "id": 8,
+                "offer": 20,
+                "agentId": 1,
+                "listingId": 15,
+                "accepted": false,
+                "acceptedOn": null,
+                "message": null,
+                "seen": false,
+                "createdAt": "2024-03-30T23:32:18.426Z",
+                "updatedAt": "2024-03-30T23:32:18.426Z",
+                "Agent": {
+                    "id": 1,
+                    "userId": 2,
+                    "license": "1",
+                    "city": "LA",
+                    "state": "CA",
+                    "name": "Keenan's Cores",
+                    "createdAt": "2024-03-27T23:06:30.061Z",
+                    "updatedAt": "2024-03-27T23:06:30.061Z"
+                }
+            }
+        ],
+        "Images": []
+    },
+    {
+        "id": 14,
+        "shopId": 1,
+        "ownerId": 1,
+        "description": "more stuff",
+        "price": "60",
+        "open": false,
+        "seen": false,
+        "highest": 40,
+        "createdAt": "2024-03-30T19:59:11.373Z",
+        "updatedAt": "2024-03-30T23:32:38.502Z",
+        "Shop": {
+            "name": "Mike's Mufflers",
+            "address": "123 Fake St",
+            "city": "Los Angeles",
+            "state": "CA",
+            "phone": "1-111-111-1111"
+        },
+        "Bids": [
+            {
+                "id": 5,
+                "offer": 40,
+                "agentId": 1,
+                "listingId": 14,
+                "accepted": true,
+                "acceptedOn": "2024-03-30T23:32:38.499Z",
+                "message": null,
+                "seen": false,
+                "createdAt": "2024-03-30T20:08:04.970Z",
+                "updatedAt": "2024-03-30T23:32:38.499Z",
+                "Agent": {
+                    "id": 1,
+                    "userId": 2,
+                    "license": "1",
+                    "city": "LA",
+                    "state": "CA",
+                    "name": "Keenan's Cores",
+                    "createdAt": "2024-03-27T23:06:30.061Z",
+                    "updatedAt": "2024-03-27T23:06:30.061Z"
+                }
+            }
+        ],
+        "Images": []
+    }
+    ]
+
+  ```
+#### <ins>Get all open Listings for Agent</ins>
+
+* METHOD: GET
+* URL : /api/listings/feed
+* Authentication Required, Agent Role Required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+
+    "listings": [
+        {
+            "id": 10,
+            "shopId": 1,
+            "ownerId": 1,
+            "description": "more stuff",
+            "price": "80",
+            "open": true,
+            "seen": true,
+            "highest": null,
+            "createdAt": "2024-03-30T19:12:19.130Z",
+            "updatedAt": "2024-03-30T19:12:19.130Z",
+            "Images.url": "https://heapmobile.s3.amazonaws.com/1711825939013.jpg",
+            "Shop.city": "Los Angeles",
+            "Shop.state": "CA"
+        },
+        {
+            "id": 11,
+            "shopId": 1,
+            "ownerId": 1,
+            "description": "more stuff again",
+            "price": "40",
+            "open": true,
+            "seen": true,
+            "highest": null,
+            "createdAt": "2024-03-30T19:13:08.764Z",
+            "updatedAt": "2024-03-30T19:13:08.764Z",
+            "Images.url": "https://heapmobile.s3.amazonaws.com/1711825988661.jpg",
+            "Shop.city": "Los Angeles",
+            "Shop.state": "CA"
+        }
+  ],
+  "details": {
+        "count": 8,
+        "size": 5,
+        "page": 1
+    }
+  }
+
+  ```
+
+#### <ins>Get a Listing's details by id</ins>
+
+* METHOD: GET
+* URL : /api/listings/:listingId
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+    "id": 14,
+    "shopId": 1,
+    "ownerId": 1,
+    "description": "more stuff",
+    "price": "60",
+    "open": false,
+    "seen": false,
+    "highest": 40,
+    "createdAt": "2024-03-30T19:59:11.373Z",
+    "updatedAt": "2024-03-30T23:32:38.502Z",
+    "Bids": [
+        {
+            "id": 5,
+            "offer": 40,
+            "agentId": 1,
+            "listingId": 14,
+            "accepted": true,
+            "acceptedOn": "2024-03-30T23:32:38.499Z",
+            "message": null,
+            "seen": false,
+            "createdAt": "2024-03-30T20:08:04.970Z",
+            "updatedAt": "2024-03-30T23:32:38.499Z"
+        }
+    ],
+    "Shop": {
+        "id": 1,
+        "ownerId": 1,
+        "name": "Mike's Mufflers",
+        "address": "123 Fake St",
+        "city": "Los Angeles",
+        "state": "CA",
+        "phone": "1-111-111-1111"
+    },
+    "Images": [],
+  }
+  ```
+#### <ins>Agent posts Bid to Listing</ins>
+
+* METHOD: POST
+* URL : /api/listings/:listingId/bids
+* Authorization required, Agent Role Required
+* Headers: {"Content-Type": "application/json"}
+* Body:
+```json
+  {
+    "offer": 20
+  }
+```
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+    "msg": "Your bid of $20 has been placed."
+  }
+  ```
+
+#### <ins>Create new listing</ins>
+
+* METHOD: POST
+* URL : /api/listings/new
+* Authorization required, Vendor Role Required
+* Headers: {"Content-Type": "application/json"}
+* Body:
+```json
+  {
+    "shopId": 1,
+    "ownerId": 1,
+    "description": "items for sale",
+    "price": 20
+  }
+```
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+   {
+    "open": true,
+    "seen": true,
+    "highest": null,
+    "id": 29,
+    "shopId": 1,
+    "ownerId": 1,
+    "description": "items for sale",
+    "price": "20",
+    "updatedAt": "2024-04-25T01:32:24.852Z",
+    "createdAt": "2024-04-25T01:32:24.852Z"
+  }
+  ```
+
+#### <ins>Close a listing (Successful sale)</ins>
+
+Deletes a listing and converts it to a Closed Listing, while deleting all other information and associated child records (images, bids, messages).
+
+* METHOD: DELETE
+* URL : /api/:listingId/close
+* Authorization required, Vendor Role Required
+* Headers: {"Content-Type": "application/json"}
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+    "msg": "Listing closed"
+  }
+  ```
+
+#### <ins>Delete a listing (No sale)</ins>
+
+Deletes a listing without converting it to a Closed Listing. Deletes all associated child records (images, bids, messages).
+
+* METHOD: DELETE
+* URL : /api/:listingId
+* Authorization required, Vendor Role Required
+* Headers: {"Content-Type": "application/json"}
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+    "msg": "Successfully deleted"
+  }
+  ```
+
+#### <ins>Edit a listing</ins>
+
+The frontend will send multi-part form data to handle the image uploads. If the edited Address differs from the address where the listing is located in the database, heap will create a new location and assign the listing to that location. Otherwise, provided with updated information (price, description), the server performs a simple edit and returns the edited details.
+
+* METHOD: PUT
+* URL : /api/:listingId
+* Authorization required, Vendor Role Required
+* Headers: {"Content-Type": "application/json"}
+* Body:
+  ```json
+   {
+    "description": "stuff for sale",
+    "price": 30
+    }
+  ```
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+
+    {
+    "open": true,
+    "seen": true,
+    "highest": null,
+    "id": 29,
+    "shopId": 1,
+    "ownerId": 1,
+    "description": "stuff for sale",
+    "price": "30"
+  }
+
+  ```
 
 ### Bids
 
