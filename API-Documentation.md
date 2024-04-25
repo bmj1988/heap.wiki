@@ -570,8 +570,281 @@ The frontend will send multi-part form data to handle the image uploads. If the 
 
 ### Bids
 
+#### <ins>Get all open bids</ins>
+
+Get all bids on open listings made by the current Agent.
+
+* METHOD: GET
+* URL : /api/bids/open
+* Authorization required, Agent Role Required
+* Headers: {"Content-Type": "application/json"}
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  [
+    {
+        "id": 8,
+        "offer": 20,
+        "agentId": 1,
+        "listingId": 15,
+        "accepted": false,
+        "acceptedOn": null,
+        "message": null,
+        "seen": false,
+        "createdAt": "2024-03-30T23:32:18.426Z",
+        "updatedAt": "2024-03-30T23:32:18.426Z",
+        "Listing.id": 15,
+        "Listing.ownerId": 1,
+        "Listing.description": "stff",
+        "Listing.price": "Best offer",
+        "Listing.open": true,
+        "Listing.highest": 20,
+        "Listing.createdAt": "2024-03-30T23:07:51.040Z",
+        "Listing.updatedAt": "2024-03-30T23:32:18.429Z",
+        "Listing.Shop.id": 1,
+        "Listing.Shop.city": "Los Angeles",
+        "Listing.Shop.state": "CA"
+    },
+    {
+        "id": 11,
+        "offer": 20,
+        "agentId": 1,
+        "listingId": 13,
+        "accepted": false,
+        "acceptedOn": null,
+        "message": null,
+        "seen": false,
+        "createdAt": "2024-04-01T05:09:54.487Z",
+        "updatedAt": "2024-04-01T05:09:54.487Z",
+        "Listing.id": 13,
+        "Listing.ownerId": 1,
+        "Listing.description": "a gigantic amoutn of stuff",
+        "Listing.price": "300",
+        "Listing.open": true,
+        "Listing.highest": 20,
+        "Listing.createdAt": "2024-03-30T19:13:27.676Z",
+        "Listing.updatedAt": "2024-04-01T05:09:54.496Z",
+        "Listing.Shop.id": 1,
+        "Listing.Shop.city": "Los Angeles",
+        "Listing.Shop.state": "CA"
+    }]
+
+  ```
+#### <ins>Get Agent's Bid History</ins>
+
+Retrieve records for an agent's won bids.
+
+* METHOD: GET
+* URL : /api/bids/history
+* Authorization required, Agent Role Required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+    [
+      {
+        "offer": 20,
+        "agentId": 1,
+        "listingId": 1,
+        "createdAt": "2024-03-30T19:13:27.676Z",
+        "updatedAt": "2024-03-30T19:13:27.676Z"
+      },
+      {
+        "offer": 145,
+        "agentId": 1,
+        "listingId": 3,
+        "createdAt": "2024-03-30T19:13:27.676Z",
+        "updatedAt": "2024-03-30T19:13:27.676Z"
+      },
+    ]
+  ```
+#### <ins>Accept Bid</ins>
+
+An owner can accept a bid for one of their listings.
+
+* METHOD: PATCH
+* URL : /api/bids/:bidId
+* Authorization required, Vendor Role Required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+    "msg": "Bid Accepted"
+  }
+  ```
+
+#### <ins>Revoke Bid</ins>
+
+After a bid has been accepted for 2 hours, a vendor may opt to revoke that bid and choose one from another agent or open up bidding again.
+
+* METHOD: PATCH
+* URL : /api/bids/:bidId
+* Authorization required, Vendor Role Required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+    {
+      "msg": "Bid Accepted"
+    }
+  ```
+
+#### <ins>Edit Bid</ins>
+
+Provided a bid has not been accepted yet, an agent can edit their bid.
+
+* METHOD: PUT
+* URL : /api/bids/:bidId
+* Authorization required, Agent Role Required
+* Headers: {"Content-Type": "application/json"}
+* Body:
+  ```json
+  {
+    "offer": 30
+  }
+  ```
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+        "offer": 30,
+        "agentId": 1,
+        "listingId": 3,
+        "createdAt": "2024-03-30T19:13:27.676Z",
+        "updatedAt": "2024-03-30T19:13:27.676Z"
+  }
+  ```
+
+#### <ins>Delete a Bid</ins>
+
+Provided a bid has not been accepted yet, an agent can delete their bid.
+
+* METHOD: DELETE
+* URL : /api/bids/:bidId
+* Authorization required, Agent Role Required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {
+       "msg": "Successfully deleted"
+  }
+  ```
+
 ### Messages
 
-### Agent Reviews
+#### <ins>Inbox/Outbox</ins>
 
-### Shop Reviews
+Sorts all a user's current messages by incoming/outgoing.
+
+* METHOD: GET
+* URL : /api/messages/
+* Authentication required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+    {
+      "inbox": [
+        {
+        "content" : "On my way to pick that up.",
+        "bidId": 4,
+       "fromId": 2,
+        "toId": 1
+        }
+      ],
+      "outbox": [
+        {
+          {
+        "content" : "I have accepted your bid",
+        "bidId": 4,
+        "fromId": 1,
+        "toId": 2
+        }
+        }
+      ]
+    }
+  ```
+
+#### <ins>Get replychain</ins>
+
+Grabs all replies in a message chain for a given bid.
+
+* METHOD: GET
+* URL : /api/messages/replies/:bidId
+* Authentication required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+    [
+      {
+      "content" : "On my way to pick that up.",
+      "bidId": 4,
+      "fromId": 2,
+      "toId": 1
+      },
+      {
+      "content" : "I have accepted your bid",
+      "bidId": 4,
+      "fromId": 1,
+      "toId": 2
+      }
+    ]
+  ```
+
+
+#### <ins>Send a message</ins>
+Sends a message to another user as long as there is an open bid between them.
+
+* METHOD: POST
+* URL : /api/messages/send
+* Authentication required
+* Body:
+  ```json
+  {
+    "content" : "ok on my way",
+    "bidId": 4,
+    "toId": 1
+  }
+  ```
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+    {
+      "content" : "On my way to pick that up.",
+      "bidId": 4,
+      "fromId": 2,
+      "toId": 1,
+      "createdAt": "2024-03-30T19:13:27.676Z",
+      "updatedAt": "2024-03-30T19:13:27.676Z"
+      },
+  ```
+
+#### <ins>Delete a message</ins>
+
+Delete a message as long as the user trying to delete it is the recipient.
+
+* METHOD: DELETE
+* URL : /api/messages/:messageId
+* Authentication required
+* On Success:
+  * Status Code: 200
+  * Headers: {"Content-Type": "application/json"}
+  * Body:
+  ```json
+  {"message": "Successfully deleted"}
+  ```
