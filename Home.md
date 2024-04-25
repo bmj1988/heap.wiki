@@ -1,1 +1,3 @@
 Welcome to the heap wiki!
+
+Heap is an online auction site I built for my capstone. It was envisioned for mobile, so most of the widgets and functionality of the site are cut into mobile-sized chunks so the transition to a react-native project will be less bumpy. Most of the functionality is accessible from the splash page, and it was a point of emphasis to get the mainpage widgets to be both quick, effective and intuitive. I've added some performance tweaks by lazy-loading content partitioned by roles, such that agents won't be loaded vendor components and vice-versa, as well as stripping all queries raw where possible. For now, it's a web application, but soon there should be mobile content available either in the repo or through snack.
